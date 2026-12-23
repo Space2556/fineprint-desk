@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FinePrint Desk: Clause Inspector and Formal Dispute Kit</title>
+  <link rel="agent-manifest" href="./agent-manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="module" src="./script.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">FD</span>
+        <div>
+          <h1>FinePrint Desk</h1>
+          <p class="tagline">Contract, Subscription, and Travel Trap Inspector</p>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#inspector">Inspector</a>
+        <a href="#studio">Dispute Notice</a>
+        <a href="#assistant">Assistant</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="kicker">OPEN AGENTIC WEB WORKSPACE · LINKED TO RIGHTS ATLAS</p>
+      <h2>Spot hidden contract traps and build a verified dispute packet in minutes.</h2>
+      <p class="lead">
+        Paste any cancellation email, lease deduction note, airline voucher offer, or auto renewal clause. FinePrint Desk flags trap phrases locally in your browser, consults Rights Atlas on a separate origin (only after your consent) for statutory citations, and seals a SHA-256 dispute packet once you confirm.
+      </p>
+      <p class="notice-bar">
+        General public statutory information only, not legal advice or attorney representation. Partner lookups never share your personal name or email.
+      </p>
+    </section>
+
+    <section id="inspector" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>1. Clause Inspector</h2>
+          <p class="muted">Pick a real world scenario below or paste your own text.</p>
+        </div>
+        <span id="risk-badge" class="risk-badge risk-high">Risk: HIGH</span>
+      </div>
+
+      <div id="sample-cases" class="cases-grid"></div>
+
+      <div class="inspector-grid">
+        <div>
+          <label for="clause-input">Contract or notice text</label>
+          <textarea id="clause-input" rows="7" placeholder="Paste fine print clause or company response here..."></textarea>
+          <button id="analyze-btn" type="button" class="btn-primary">Analyze Red Flags</button>
+        </div>
+        <div>
+          <div class="subhead">Detected Red Flags</div>
+          <div id="red-flags-list" class="flags-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="studio" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>2. Dispute Notice Studio</h2>
+          <p class="muted">Edit manually or let the assistant draft citations from Rights Atlas.</p>
+        </div>
+        <span id="workspace-version" class="version-pill">Draft v0</span>
+      </div>
+
+      <div class="studio-grid">
+        <form id="notice-form" class="notice-form">
+          <div class="two-col">
+            <label>Your name <input id="n-claimant" type="text" placeholder="e.g. Jordan Patel" /></label>
+            <label>Company name <input id="n-company" type="text" /></label>
+          </div>
+          <div class="two-col">
+            <label>
+              Jurisdiction
+              <select id="n-jur">
+                <option value="UK">UK</option>
+                <option value="EU">EU</option>
+                <option value="US">US</option>
+                <option value="MULTI">Multi Country</option>
+              </select>
+            </label>
+            <label>
+              Category
+              <select id="n-cat">
+                <option value="flight">Flight Rights</option>
+                <option value="subscription">Subscription</option>
+                <option value="contract">Contract / Goods</option>
+                <option value="deposit">Tenancy Deposit</option>
+              </select>
+            </label>
+          </div>
+          <div class="two-col">
+            <label>Claimed amount <input id="n-amount" type="number" step="0.01" min="0" /></label>
+            <label>Currency <input id="n-cur" type="text" maxlength="8" /></label>
+          </div>
+          <label>Statutory citations <textarea id="n-citations" rows="2" placeholder="Use the assistant to pull exact statutes from Rights Atlas..."></textarea></label>
+          <label>Remedy requested <textarea id="n-remedy" rows="2"></textarea></label>
+          <div class="btn-row">
+            <button type="submit" class="btn-secondary">Update Draft</button>
+            <button id="finalize-btn" type="button" class="btn-accent">Lock Formal Packet</button>
+            <button id="download-btn" type="button" class="btn-outline">Download .txt</button>
+          </div>
+          <p id="packet-status" class="status-line" role="status"></p>
+        </form>
+
+        <div>
+          <div class="subhead">Live Formal Notice Preview</div>
+          <pre id="letter-preview" class="letter-preview"></pre>
+          <div id="packet-locked" class="packet-locked" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask FinePrint Desk</h2>
+      <p>Have the assistant inspect your clause, ask <strong>Rights Atlas</strong> across origins for verified EU, UK, or US statutory rights, fill your dispute notice, and prepare your final locked packet.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything irreversible before it happens, and approve any cross origin call to Rights Atlas.</p>
+      <p id="assistant-status" role="status">Connecting the assistant... If this message stays, the assistant could not load. You can still use the workspace above.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>FinePrint Desk: Open Agentic Web Workspace (`fineprint_desk`)</span>
+      <span>
+        Partner: <a href="https://rights-atlas-oaw.vercel.app/" target="_blank" rel="noreferrer">Rights Atlas</a> ·
+        <a href="./agent-manifest.json">agent-manifest.json</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

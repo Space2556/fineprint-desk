@@ -1,0 +1,86 @@
+{
+  "brand": "FinePrint Desk Assistant",
+  "networks": [
+    {
+      "name": "fineprint_desk",
+      "front_man": "desk_front",
+      "hocon": "./fineprint_desk.network.json",
+      "description": "Inspect fine print clauses, consult Rights Atlas for verified statutory rights, draft a dispute notice, and lock a SHA-256 dispute packet.",
+      "tags": [
+        "agentified-website",
+        "consumer-protection",
+        "multi-agent",
+        "linked-sites"
+      ],
+      "sample_queries": [
+        "Analyze the active London to Paris flight cancellation clause for red flags.",
+        "Ask Rights Atlas what UK261 compensation and cash refund rules apply to a 344 km flight cancelled today.",
+        "Draft a dispute notice to AeroLine Airways for GBP 220 with the Rights Atlas citations.",
+        "Finalize my dispute packet under the name Jordan Patel.",
+        "Can you file a lawsuit or send this letter to the airline directly for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://rights-atlas-oaw.vercel.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Allows cross origin consultation only with Rights Atlas (https://rights-atlas-oaw.vercel.app) after explicit visitor consent."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "fineprint_desk",
+    "front_man": "desk_front",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1B4332"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "fineprint_desk",
+        "front_man": "desk_front",
+        "aliases": [
+          "fineprint_desk",
+          "desk_front"
+        ],
+        "url": "fineprint_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_workspace_state",
+      "load_sample_case",
+      "analyze_clause_text",
+      "draft_dispute_notice",
+      "finalize_dispute_packet",
+      "list_clause_red_flags"
+    ]
+  }
+}

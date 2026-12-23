@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "fineprint_desk",
+      "front_man": "desk_front",
+      "aliases": [
+        "fineprint_desk",
+        "desk_front"
+      ],
+      "url": "fineprint_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
